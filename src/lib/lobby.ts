@@ -3,6 +3,7 @@ import Peer, { type DataConnection, type PeerError } from "peerjs";
 export type Participant = { id: string; name: string; isHost: boolean; ready: boolean };
 export type ChatMessage = { id: string; senderId: string; name: string; text: string; at: number; self?: boolean };
 export type MatchSnapshot = { left: string; right: string; votes: Record<string, string>; revealed: boolean };
+export type YouTubePlayback = { videoId: string; action: "load" | "play" | "pause"; position: number; at: number; revision: number };
 export type LobbySnapshot = {
   roomCode: string;
   isHost: boolean;
@@ -11,6 +12,7 @@ export type LobbySnapshot = {
   participants: Participant[];
   messages: ChatMessage[];
   match: MatchSnapshot | null;
+  youtube: YouTubePlayback | null;
   error?: string;
 };
 
@@ -40,7 +42,7 @@ function getPeerError(error: PeerError<string>) {
 }
 
 export class LobbyClient {
-  snapshot: LobbySnapshot = { roomCode: "", isHost: false, selfId: "", connected: false, participants: [], messages: [], match: null };
+  snapshot: LobbySnapshot = { roomCode: "", isHost: false, selfId: "", connected: false, participants: [], messages: [], match: null, youtube: null };
   private peer: Peer | null = null;
   private hostConnection: DataConnection | null = null;
   private connections = new Map<string, DataConnection>();
@@ -69,7 +71,7 @@ export class LobbyClient {
 
   create(displayName: string) {
     const code = makeRoomCode();
-    this.snapshot = { roomCode: code, isHost: true, selfId: "host", connected: false, participants: [], messages: [], match: null };
+    this.snapshot = { roomCode: code, isHost: true, selfId: "host", connected: false, participants: [], messages: [], match: null, youtube: null };
     const peer = new Peer(code, peerOptions);
     this.peer = peer;
     peer.on("open", () => {
@@ -83,7 +85,7 @@ export class LobbyClient {
   }
 
   join(code: string, displayName: string) {
-    this.snapshot = { roomCode: code, isHost: false, selfId: "joining", connected: false, participants: [], messages: [], match: null };
+    this.snapshot = { roomCode: code, isHost: false, selfId: "joining", connected: false, participants: [], messages: [], match: null, youtube: null };
     const peer = new Peer(peerOptions);
     this.peer = peer;
     peer.on("open", (id) => {
@@ -180,6 +182,18 @@ export class LobbyClient {
   revealResults() {
     if (!this.snapshot.isHost || !this.snapshot.match) return;
     this.update({ match: { ...this.snapshot.match, revealed: true } });
+    this.broadcast();
+  }
+
+  shareYouTubeVideo(videoId: string) {
+    if (!this.snapshot.isHost || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) return;
+    this.update({ youtube: { videoId, action: "load", position: 0, at: Date.now(), revision: (this.snapshot.youtube?.revision ?? 0) + 1 } });
+    this.broadcast();
+  }
+
+  syncYouTubePlayback(action: "play" | "pause", position: number) {
+    if (!this.snapshot.isHost || !this.snapshot.youtube) return;
+    this.update({ youtube: { ...this.snapshot.youtube, action, position: Math.max(0, position), at: Date.now(), revision: this.snapshot.youtube.revision + 1 } });
     this.broadcast();
   }
 

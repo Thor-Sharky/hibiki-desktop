@@ -12,10 +12,11 @@ Hibiki is not code-signed yet, so Windows SmartScreen may show a warning. If Web
 
 - Search imported Karaokebase metadata, save favourites, and play audio files from your own device.
 - Create or join private rooms with a seven-character code. Friends do not need Hibiki accounts.
-- Use chat, readiness, and synchronized votes over direct WebRTC data channels.
+- Share a YouTube video in a room; the host pastes one link and everyone loads the same embedded player.
+- Sync host playback position, play, and pause over direct WebRTC data channels.
 - Import metadata locally from a Karaokebase checkout. Hibiki does not copy karaoke audio or video.
 
-The first version does not synchronize a local audio file across participants. Rooms use PeerJS Cloud for free signalling and direct peer connections; some restrictive networks may need TURN relay support, which is not included.
+YouTube streams separately to each participant. Every participant needs an internet connection, and a browser may require them to press Play once. Hibiki does not download or cache YouTube media. Local audio files remain local to the device that opened them. Rooms use PeerJS Cloud for free signalling and direct peer connections; some restrictive networks may need TURN relay support, which is not included.
 
 ## Build from source
 
@@ -32,7 +33,7 @@ To create Windows installers locally:
 npm run tauri build
 ```
 
-The installer bundles are written under `src-tauri/target/release/bundle/`. Pushing a version tag such as `v0.1.0` also runs the GitHub Actions release workflow and uploads installers to a GitHub Release.
+The installer bundles are written under `src-tauri/target/release/bundle/`. Pushing a version tag such as `v0.2.0` also runs the GitHub Actions release workflow and uploads installers to a GitHub Release.
 
 ## Import Karaokebase metadata
 
@@ -43,7 +44,9 @@ Karaokebase is the karaoke database, not a blanket licence for its media. Its me
 ## Multiplayer notes
 
 - The host owns the lobby state. A room supports up to eight players in this first pass; room state and chat are temporary.
-- PeerJS Cloud provides the free shared signalling service. Chat, presence, and votes use direct WebRTC data channels after discovery.
+- PeerJS Cloud provides the free shared signalling service. Chat, presence, votes, YouTube IDs, and playback updates use direct WebRTC data channels after discovery.
+- The room host pastes a YouTube video link once. Hibiki shares its video ID with the room and keeps guests close to the host's playback position.
+- YouTube embeds remain visible with YouTube controls. Video availability, ads, and autoplay behavior are handled by YouTube.
 - STUN is configured. No TURN relay is configured, so some restrictive networks cannot form direct peer connections.
 
 ## Stack

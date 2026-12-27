@@ -322,6 +322,25 @@ a { color: inherit; }
 
 /* Active lobby */
 .lobby-content { padding-top: 22px; }
+.youtube-room-panel { margin-bottom: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: radial-gradient(ellipse at 5% 0%,rgba(167,139,250,.08),transparent 32%),#191a22; }
+.youtube-room-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.youtube-room-top h2 { margin: 5px 0 0; color: #ebe9f0; font-size: 16px; font-weight: 580; letter-spacing: -.03em; }
+.youtube-source-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; color: #c9c6d1; background: rgba(255,255,255,.035); font-size: 8px; }
+.youtube-source-pill svg { color: #ff777d; }
+.youtube-share-form { display: flex; align-items: center; gap: 8px; max-width: 630px; margin-top: 12px; }
+.youtube-link-field { display: block; flex: 1; min-width: 0; }
+.youtube-link-field input { width: 100%; height: 34px; padding: 0 11px; border: 1px solid rgba(255,255,255,.1); border-radius: 6px; outline: none; color: #f2f0f5; background: #111218; font: inherit; font-size: 10px; }
+.youtube-link-field input:focus { border-color: rgba(167,139,250,.55); }
+.youtube-link-field input::placeholder { color: #70717b; }
+.youtube-share-form .button { min-height: 34px; padding: 0 11px; font-size: 9px; }
+.youtube-form-error { margin: 7px 0 0; color: #ff9094; font-size: 9px; }
+.youtube-room-hint { margin: 12px 0 0; color: #aaaab4; font-size: 9px; }
+.youtube-player-block { width: min(100%, 480px); margin-top: 12px; }
+.youtube-player-frame { width: 100%; height: 270px; min-height: 200px; overflow: hidden; border-radius: 5px; background: #0c0c0f; }
+.youtube-player-mount, .youtube-player-mount iframe { display: block; width: 100% !important; height: 100% !important; border: 0; }
+.youtube-player-message { min-height: 12px; margin: 7px 0 0; color: #a3a4ae; font-size: 8px; line-height: 1.5; }
+.youtube-room-footnote { margin: 9px 0 0; color: #7f808b; font-size: 8px; line-height: 1.5; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); border: 0; }
 .lobby-topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .back-link { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #92939e; font-size: 9px; cursor: pointer; }
 .back-link:hover { color: #eeeaf4; }
