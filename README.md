@@ -1,4 +1,4 @@
-# Hibiki Arena
+# Hibiki
 
 Hibiki is a Windows desktop app for anime soundtrack tournaments. Pick songs, create a head-to-head matchup, and vote alone or with a room of friends.
 
@@ -33,7 +33,7 @@ To create Windows installers locally:
 npm run tauri build
 ```
 
-The installer bundles are written under `src-tauri/target/release/bundle/`. Pushing a version tag such as `v0.6.0` runs the GitHub Actions release workflow and uploads installers to a GitHub Release.
+The installer bundles are written under `src-tauri/target/release/bundle/`. Pushing a version tag such as `v0.6.1` runs the GitHub Actions release workflow and uploads installers to a GitHub Release.
 
 ## Import Karaokebase metadata
 
