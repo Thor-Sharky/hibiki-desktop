@@ -183,6 +183,9 @@ a { color: inherit; }
 .song-meta-line { display: flex; justify-content: space-between; gap: 6px; margin-top: 10px; color: #777984; font-size: 8px; }
 .song-meta-line span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .song-meta-line span:last-child { color: #92909d; font-size: 7px; text-transform: uppercase; white-space: nowrap; }
+.youtube-search-button { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; padding: 0; border: 0; color: #aaa2bf; background: transparent; font-size: 8px; cursor: pointer; }
+.youtube-search-button:hover { color: #e2dafa; }
+.youtube-search-button svg { color: #ff777d; }
 .home-bottom-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 14px; margin-top: 31px; }
 .feature-panel { position: relative; min-height: 202px; overflow: hidden; padding: 20px 22px; border: 1px solid rgba(199,175,255,.12); border-radius: 9px; background: linear-gradient(125deg,#302744,#211f2b 67%,#191a21); }
 .feature-icon { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 14px; color: #d1b5ff; border: 1px solid rgba(212,187,255,.2); border-radius: 8px; background: rgba(212,187,255,.1); }

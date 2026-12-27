@@ -23,3 +23,8 @@ export function parseYouTubeVideoId(input: string): string | null {
     return null;
   }
 }
+
+export function youtubeSearchUrl(song: { title: string; artist: string; anime: string; kind: string }): string {
+  const query = [song.title, song.artist, song.anime, song.kind].filter(Boolean).join(" ");
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+}

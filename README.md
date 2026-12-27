@@ -13,10 +13,13 @@ Hibiki is not code-signed yet, so Windows SmartScreen may show a warning. If Web
 - Search imported Karaokebase metadata, save favourites, and play audio files from your own device.
 - Create or join private rooms with a seven-character code. Friends do not need Hibiki accounts.
 - Share a YouTube video in a room; the host pastes one link and everyone loads the same embedded player.
+- Use **Find on YouTube** on any song card to open a search prefilled with its title, artist, anime, and song type.
 - Sync host playback position, play, and pause over direct WebRTC data channels.
 - Import metadata locally from a Karaokebase checkout. Hibiki does not copy karaoke audio or video.
 
 YouTube streams separately to each participant. Every participant needs an internet connection, and a browser may require them to press Play once. Hibiki does not download or cache YouTube media. Local audio files remain local to the device that opened them. Rooms use PeerJS Cloud for free signalling and direct peer connections; some restrictive networks may need TURN relay support, which is not included.
+
+Karaokebase does not include YouTube video IDs. **Find on YouTube** opens a prefilled search; choose a video, copy its link, and paste it in the room. The host shares that one link with everyone.
 
 ## Build from source
 
@@ -33,7 +36,7 @@ To create Windows installers locally:
 npm run tauri build
 ```
 
-The installer bundles are written under `src-tauri/target/release/bundle/`. Pushing a version tag such as `v0.2.0` also runs the GitHub Actions release workflow and uploads installers to a GitHub Release.
+The installer bundles are written under `src-tauri/target/release/bundle/`. Pushing a version tag such as `v0.3.0` also runs the GitHub Actions release workflow and uploads installers to a GitHub Release.
 
 ## Import Karaokebase metadata
 
