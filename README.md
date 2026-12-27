@@ -1,6 +1,6 @@
-# Hibiki
+# Hibiki Arena
 
-Hibiki is a Windows desktop app for anime music discovery and small private listening rooms.
+Hibiki is a Windows desktop app for anime soundtrack tournaments. Pick songs, create a head-to-head matchup, and vote alone or with a room of friends.
 
 ## Download and install
 
@@ -8,18 +8,15 @@ Open the [latest GitHub release](https://github.com/Thor-Sharky/hibiki-desktop/r
 
 Hibiki is not code-signed yet, so Windows SmartScreen may show a warning. If WebView2 is missing, the installer downloads its runtime; that step needs an internet connection.
 
-## Features
+## Tournament features
 
-- Search imported Karaokebase metadata, save favourites, and play audio files from your own device.
-- Create or join private rooms with a seven-character code. Friends do not need Hibiki accounts.
-- Share a YouTube video in a room; the host pastes one link and everyone loads the same embedded player.
-- Use **Find on YouTube** on any song card to open a search prefilled with its title, artist, anime, and song type.
-- Sync host playback position, play, and pause over direct WebRTC data channels.
-- Import metadata locally from a Karaokebase checkout. Hibiki does not copy karaoke audio or video.
+- Build a matchup from the included preview catalogue or import metadata from a Karaokebase checkout.
+- Search songs, artists, and anime while choosing up to 16 entries.
+- Start a matchup by yourself or host a free room for friends.
+- Join with a seven-character room code. Friends do not need Hibiki accounts.
+- Vote together, reveal the room results, chat, and share one YouTube video link for the matchup.
 
-YouTube streams separately to each participant. Every participant needs an internet connection, and a browser may require them to press Play once. Hibiki does not download or cache YouTube media. Local audio files remain local to the device that opened them. Rooms use PeerJS Cloud for free signalling and direct peer connections; some restrictive networks may need TURN relay support, which is not included.
-
-Karaokebase does not include YouTube video IDs. **Find on YouTube** opens a prefilled search; choose a video, copy its link, and paste it in the room. The host shares that one link with everyone.
+Hibiki does not bundle karaoke audio or video and does not download YouTube media. Each room member loads the host's shared YouTube link on their own device. An internet connection is required. Rooms use PeerJS Cloud for free signaling and direct peer connections; some restrictive networks may need TURN relay support, which is not included.
 
 ## Build from source
 
@@ -36,19 +33,20 @@ To create Windows installers locally:
 npm run tauri build
 ```
 
-The installer bundles are written under `src-tauri/target/release/bundle/`. Pushing a version tag such as `v0.5.0` also runs the GitHub Actions release workflow and uploads installers to a GitHub Release.
+The installer bundles are written under `src-tauri/target/release/bundle/`. Pushing a version tag such as `v0.6.0` runs the GitHub Actions release workflow and uploads installers to a GitHub Release.
 
 ## Import Karaokebase metadata
 
-In Hibiki, open **Discover → Import folder** and choose a Karaokebase checkout containing `karaokes/` and `tags/`. Hibiki reads `.kara.json` and tag JSON files, resolves common titles, series, and singer fields, then indexes them locally in SQLite.
+In Hibiki, open **Tournament desk → Import catalogue** and choose a Karaokebase checkout containing `karaokes/` and `tags/`. Hibiki reads `.kara.json` and tag JSON files and indexes the metadata locally in SQLite.
 
-Karaokebase is the karaoke database, not a blanket licence for its media. Its metadata is listed under ODbL and karaoke sync work under CC-BY-SA 4.0; follow the repository’s current licence and attribution terms when redistributing imported data. Audio and video may have separate rights. No Karaokebase data or media is bundled with Hibiki.
+Karaokebase does not include YouTube video IDs. In a room, the host chooses a YouTube video and shares its link. The app synchronizes the selected video and host playback position with the room.
+
+Karaokebase metadata and karaoke media have separate licence terms. Follow the repository's current attribution and licence requirements if you redistribute imported data. No Karaokebase data or media is bundled with Hibiki.
 
 ## Multiplayer notes
 
-- The host owns the lobby state. A room supports up to eight players in this first pass; room state and chat are temporary.
-- PeerJS Cloud provides the free shared signalling service. Chat, presence, votes, YouTube IDs, and playback updates use direct WebRTC data channels after discovery.
-- The room host pastes a YouTube video link once. Hibiki shares its video ID with the room and keeps guests close to the host's playback position.
+- The host owns the room state. A room supports up to eight players; room state and chat are temporary.
+- PeerJS Cloud provides the free shared signaling service. Presence, votes, YouTube IDs, and playback updates use direct WebRTC data channels after discovery.
 - YouTube embeds remain visible with YouTube controls. Video availability, ads, and autoplay behavior are handled by YouTube.
 - STUN is configured. No TURN relay is configured, so some restrictive networks cannot form direct peer connections.
 
