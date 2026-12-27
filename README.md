@@ -36,7 +36,7 @@ To create Windows installers locally:
 npm run tauri build
 ```
 
-The installer bundles are written under `src-tauri/target/release/bundle/`. Pushing a version tag such as `v0.4.0` also runs the GitHub Actions release workflow and uploads installers to a GitHub Release.
+The installer bundles are written under `src-tauri/target/release/bundle/`. Pushing a version tag such as `v0.5.0` also runs the GitHub Actions release workflow and uploads installers to a GitHub Release.
 
 ## Import Karaokebase metadata
 
